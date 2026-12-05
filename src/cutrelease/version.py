@@ -22,6 +22,17 @@ def parse_version(text: str) -> Version:
     return (int(match.group(1)), int(match.group(2)), int(match.group(3)))
 
 
+def parse_release_version(text: str) -> Version:
+    """Like parse_version, but reject anything after X.Y.Z instead of dropping it."""
+    version = parse_version(text)
+    if not _SEMVER.fullmatch(text.strip()):
+        raise ValueError(
+            "unsupported version: {0!r} (only X.Y.Z is supported, "
+            "without pre-release, build or other suffixes)".format(text)
+        )
+    return version
+
+
 def format_version(version: Version) -> str:
     return "{0}.{1}.{2}".format(*version)
 

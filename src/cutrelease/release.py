@@ -46,7 +46,7 @@ def compute_next(
 ) -> str:
     """Return the next version string from an explicit value or a bump part."""
     if explicit:
-        return V.format_version(V.parse_version(explicit))
+        return V.format_version(V.parse_release_version(explicit))
     if bump_part:
         return V.format_version(V.bump(V.parse_version(current), bump_part))
     raise ValueError("provide an explicit version or a --bump part")

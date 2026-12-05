@@ -58,6 +58,20 @@ def test_compute_next_explicit():
     assert compute_next("1.2.3", explicit="v2.0.0") == "2.0.0"
 
 
+@pytest.mark.parametrize(
+    "explicit",
+    ["1.4.0-rc1", "v1.4.0-rc.1", "1.4.0+build.5", "1.4.0.1", "2.0.0beta", "1.4.0 rc1"],
+)
+def test_compute_next_explicit_rejects_suffix(explicit):
+    with pytest.raises(ValueError, match="only X.Y.Z is supported"):
+        compute_next("1.3.2", explicit=explicit)
+
+
+@pytest.mark.parametrize("explicit", ["1.4.0", "v1.4.0", " 1.4.0\n"])
+def test_compute_next_explicit_accepts_release(explicit):
+    assert compute_next("1.3.2", explicit=explicit) == "1.4.0"
+
+
 def test_compute_next_requires_input():
     with pytest.raises(ValueError):
         compute_next("1.2.3")
